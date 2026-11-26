@@ -52,7 +52,7 @@ setState(() {});
         child: Column(
           mainAxisAlignment: .spaceAround,
           children: [
-            TextReader(fontSize: fontSize, index: currentIndex,),
+            //TextReader(fontSize: fontSize, index: currentIndex,),
             StreamBuilder(stream: Stream.value(fontSize), builder: (context, snapshot) {
               return Slider(min: 1,max: 50,
               value: fontSize, onChanged: (value){
@@ -173,73 +173,73 @@ setState(() {});
 }
 
 
-class TextReader extends StatefulWidget {
-  const TextReader({super.key, required this.fontSize, required this.index});
-  final double fontSize;
-  final int index;
-  @override
-  State<TextReader> createState() => _TextReaderState();
-}
+// class TextReader extends StatefulWidget {
+//   const TextReader({super.key, required this.fontSize, required this.index});
+//   final double fontSize;
+//   final int index;
+//   @override
+//   State<TextReader> createState() => _TextReaderState();
+// }
 
-class _TextReaderState extends State<TextReader> {
-String displayText = '';
-bool isLoading = true;
+// class _TextReaderState extends State<TextReader> {
+// String displayText = '';
+// bool isLoading = true;
 
-@override
-  void initState() {
-    super.initState();
-    readJsonFile();
-  }
+// @override
+//   void initState() {
+//     super.initState();
+//     readJsonFile();
+//   }
 
-Future<void> readJsonFile() async {
-  try {
-    String jsonString = await rootBundle.loadString('asset/text/text_file.json');
-  Map<String, dynamic> jsonData = jsonDecode(jsonString);
+// Future<void> readJsonFile() async {
+//   try {
+//     String jsonString = await rootBundle.loadString('asset/text/text_file.json');
+//   Map<String, dynamic> jsonData = jsonDecode(jsonString);
 
-  setState(() {
-    displayText = jsonData['text_${widget.index}'];
-    isLoading = displayText == '' ? true : false;
-  });
-  } catch (e) {
-    setState(() {
-      displayText = e.toString();
-    });
-  }
-}
+//   setState(() {
+//     displayText = jsonData['text_${widget.index}'];
+//     isLoading = displayText == '' ? true : false;
+//   });
+//   } catch (e) {
+//     setState(() {
+//       displayText = e.toString();
+//     });
+//   }
+// }
 
-  @override
-  Widget build(BuildContext context) {
-    double deviceHeight = MediaQuery.sizeOf(context).height;
-    double deviceWidth = MediaQuery.sizeOf(context).width;
-    return Container(
-      padding: .symmetric(vertical: 5, horizontal: 15),
-      decoration: BoxDecoration(
-        boxShadow: [
-          BoxShadow(color: Colors.black),
-          BoxShadow(
-            color:  Color.fromARGB(255, 251, 245, 211),
-            spreadRadius: -2,
-            blurRadius: 10
-          )
-        ],
-        border: Border.all(
-          color: Colors.green,
-          width: 3
-        ),
-        borderRadius: .circular(30),
-      ),
-      margin: .all(10),
-      height: deviceHeight * 0.5,
-      width: deviceWidth,
-      child: SingleChildScrollView(
-        child: isLoading ? Center(child: CircularProgressIndicator()) :
-        SelectableText('''
+//   @override
+//   Widget build(BuildContext context) {
+//     double deviceHeight = MediaQuery.sizeOf(context).height;
+//     double deviceWidth = MediaQuery.sizeOf(context).width;
+//     return Container(
+//       padding: .symmetric(vertical: 5, horizontal: 15),
+//       decoration: BoxDecoration(
+//         boxShadow: [
+//           BoxShadow(color: Colors.black),
+//           BoxShadow(
+//             color:  Color.fromARGB(255, 251, 245, 211),
+//             spreadRadius: -2,
+//             blurRadius: 10
+//           )
+//         ],
+//         border: Border.all(
+//           color: Colors.green,
+//           width: 3
+//         ),
+//         borderRadius: .circular(30),
+//       ),
+//       margin: .all(10),
+//       height: deviceHeight * 0.5,
+//       width: deviceWidth,
+//       child: SingleChildScrollView(
+//         child: isLoading ? Center(child: CircularProgressIndicator()) :
+//         SelectableText('''
 
-$displayText
+// $displayText
 
-''', textDirection: .rtl, style: TextStyle(fontSize: widget.fontSize,),
-      ),
+// ''', textDirection: .rtl, style: TextStyle(fontSize: widget.fontSize,),
+//       ),
       
-    ));
-  }
-}
+//     ));
+//   }
+// }
